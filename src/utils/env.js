@@ -87,7 +87,7 @@ async function clearAllClaudeEnvVars() {
     allKeys.push(CONFIG_IDENTIFIER)
 
     // 并行删除所有环境变量
-    const promises = allKeys.map(key => removeWindowsEnvVar(key))
+    const promises = allKeys.map((key) => removeWindowsEnvVar(key))
     await Promise.all(promises)
 
     return true
@@ -249,6 +249,24 @@ async function setSystemEnvVars(config, configName, tip = true) {
 
         envVarsToSet[envKey] = value
       }
+    }
+
+    // 特殊处理：当设置 model 时，同时设置 ANTHROPIC_DEFAULT_SONNET_MODEL
+    if (config.model) {
+      let modelValue = config.model
+      if (Array.isArray(modelValue)) {
+        modelValue = modelValue[0]
+      }
+      envVarsToSet[CLAUDE_ENV_KEYS.defaultSonnet] = modelValue
+    }
+
+    // 特殊处理：当设置 fast 时，同时设置 ANTHROPIC_DEFAULT_HAIKU_MODEL
+    if (config.fast) {
+      let fastValue = config.fast
+      if (Array.isArray(fastValue)) {
+        fastValue = fastValue[0]
+      }
+      envVarsToSet[CLAUDE_ENV_KEYS.defaultHaiku] = fastValue
     }
 
     // 根据平台设置环境变量
