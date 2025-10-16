@@ -234,8 +234,11 @@ async function setSystemEnvVars(config, configName, tip = true) {
     // 根据平台设置环境变量
     let success = false
     if (platform === 'windows') {
+      // Windows: 先清理所有旧的环境变量，避免认证冲突（如 API_KEY 和 AUTH_TOKEN 共存）
+      await clearAllClaudeEnvVars()
       success = await setWindowsEnvVars(envVarsToSet)
     } else {
+      // Unix/Mac: setUnixEnvVars 内部会自动删除旧的 CCAPI 区域，不需要额外清理
       success = await setUnixEnvVars(envVarsToSet)
     }
 
