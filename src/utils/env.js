@@ -251,31 +251,48 @@ async function setSystemEnvVars(config, configName, tip = true) {
       }
     }
 
-    // 特殊处理：当设置 model 时，同时设置 ANTHROPIC_DEFAULT_SONNET_MODEL
-    if (config.model) {
-      let modelValue = config.model
-      if (Array.isArray(modelValue)) {
-        modelValue = modelValue[0]
-      }
+    // 处理模型相关环境变量
+    // 获取 model 值（必需）
+    let modelValue = config.model
+    if (Array.isArray(modelValue)) {
+      modelValue = modelValue[0]
+    }
+
+    // ANTHROPIC_MODEL - 主模型（必需）
+    if (modelValue) {
+      envVarsToSet[CLAUDE_ENV_KEYS.model] = modelValue
+    }
+
+    // ANTHROPIC_DEFAULT_SONNET_MODEL - 默认 Sonnet 模型
+    // 总是设置为 model 的值
+    if (modelValue) {
       envVarsToSet[CLAUDE_ENV_KEYS.defaultSonnet] = modelValue
     }
 
-    // 特殊处理：当设置 fast 时，同时设置 ANTHROPIC_DEFAULT_HAIKU_MODEL
+    // ANTHROPIC_DEFAULT_HAIKU_MODEL - 默认 Haiku 模型（轻量模型）
+    // 如果配置了 fast，使用 fast；否则使用 model 的值
     if (config.fast) {
       let fastValue = config.fast
       if (Array.isArray(fastValue)) {
         fastValue = fastValue[0]
       }
       envVarsToSet[CLAUDE_ENV_KEYS.defaultHaiku] = fastValue
+    } else if (modelValue) {
+      // 如果没有配置 fast，使用 model 的值（适用于第三方提供商如 GLM）
+      envVarsToSet[CLAUDE_ENV_KEYS.defaultHaiku] = modelValue
     }
 
-    // 特殊处理：当设置 opus 时，设置 ANTHROPIC_DEFAULT_OPUS_MODEL
+    // ANTHROPIC_DEFAULT_OPUS_MODEL - 默认 Opus 模型
+    // 如果配置了 opus，使用 opus；否则使用 model 的值
     if (config.opus) {
       let opusValue = config.opus
       if (Array.isArray(opusValue)) {
         opusValue = opusValue[0]
       }
       envVarsToSet[CLAUDE_ENV_KEYS.opus] = opusValue
+    } else if (modelValue) {
+      // 如果没有配置 opus，使用 model 的值（适用于第三方提供商如 GLM）
+      envVarsToSet[CLAUDE_ENV_KEYS.opus] = modelValue
     }
 
     // 根据平台设置环境变量
