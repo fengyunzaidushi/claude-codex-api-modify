@@ -71,7 +71,10 @@ async function setEnvFromConfig(configName, options = {}) {
 
     // 验证配置名称是否存在
     if (!validateConfigName(apiConfig, configName)) {
-      console.error(chalk.red(await t('common.CONFIG_ERROR')), `${await t(ERROR_MESSAGES.CONFIG_NAME_NOT_FOUND)}: ${configName}`)
+      console.error(
+        chalk.red(await t('common.CONFIG_ERROR')),
+        `${await t(ERROR_MESSAGES.CONFIG_NAME_NOT_FOUND)}: ${configName}`
+      )
       console.log(chalk.green(await t('common.AVAILABLE_CONFIGS')), Object.keys(apiConfig).join(', '))
       return
     }
@@ -82,7 +85,7 @@ async function setEnvFromConfig(configName, options = {}) {
     const processedConfig = { ...targetConfig }
 
     // 根据选项处理数组字段（如果提供了索引选项）
-    const indexOptions = ['url', 'key', 'token', 'model', 'fast']
+    const indexOptions = ['url', 'key', 'token', 'model', 'fast', 'opus']
     for (const field of indexOptions) {
       if (options[field] && Array.isArray(processedConfig[field])) {
         const index = parseInt(options[field]) - 1

@@ -24,7 +24,8 @@ module.exports = {
       keyOption: 'Specify Key index to switch to (starting from 1, only valid for array type key)',
       tokenOption: 'Specify Token index to switch to (starting from 1, only valid for array type token)',
       modelOption: 'Specify model index to switch to (starting from 1, only valid for array type model)',
-      fastOption: 'Specify fast model index to switch (starting from 1, only valid for array type fast)'
+      fastOption: 'Specify fast model index to switch (starting from 1, only valid for array type fast)',
+      opusOption: 'Specify Opus model index to switch (starting from 1, only valid for array type opus)'
     },
     ping: {
       description: 'Test network latency of all URLs in Claude API configuration'
@@ -50,7 +51,8 @@ module.exports = {
       keyOption: 'Specify Key index to use (starting from 1, only valid for array type key)',
       tokenOption: 'Specify Token index to use (starting from 1, only valid for array type token)',
       modelOption: 'Specify model index to use (starting from 1, only valid for array type model)',
-      fastOption: 'Specify fast model index to use (starting from 1, only valid for array type fast)'
+      fastOption: 'Specify fast model index to use (starting from 1, only valid for array type fast)',
+      opusOption: 'Specify Opus model index to use (starting from 1, only valid for array type opus)'
     },
     clear: {
       description:

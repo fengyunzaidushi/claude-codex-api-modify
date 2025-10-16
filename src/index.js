@@ -87,6 +87,7 @@ async function initializeProgram() {
     .option('-t, --token <index>', await t('commands.use.tokenOption'))
     .option('-m, --model <index>', await t('commands.use.modelOption'))
     .option('-f, --fast <index>', await t('commands.use.fastOption'))
+    .option('-o, --opus <index>', await t('commands.use.opusOption'))
     .action(async (name, options) => {
       await useCommand(name, options)
       await checkVersionInBackground()
@@ -144,6 +145,7 @@ async function initializeProgram() {
     .option('-t, --token <index>', await t('commands.env.tokenOption'))
     .option('-m, --model <index>', await t('commands.env.modelOption'))
     .option('-f, --fast <index>', await t('commands.env.fastOption'))
+    .option('-o, --opus <index>', await t('commands.env.opusOption'))
     .action(async (name, options) => {
       await envCommand(name, options)
       await checkVersionInBackground()
@@ -230,7 +232,7 @@ async function initializeProgram() {
 
 // 全局错误处理
 process.on('uncaughtException', async (error) => {
-  console.error(chalk.red(await t('errors.PROGRAM_ERROR') + ':'), error.message)
+  console.error(chalk.red((await t('errors.PROGRAM_ERROR')) + ':'), error.message)
   if (process.env.NODE_ENV === 'development') {
     console.error(error.stack)
   }
@@ -238,7 +240,7 @@ process.on('uncaughtException', async (error) => {
 })
 
 process.on('unhandledRejection', async (reason, promise) => {
-  console.error(chalk.red(await t('errors.UNHANDLED_PROMISE') + ':'), reason)
+  console.error(chalk.red((await t('errors.UNHANDLED_PROMISE')) + ':'), reason)
   if (process.env.NODE_ENV === 'development') {
     console.error('Promise:', promise)
   }
@@ -249,10 +251,10 @@ process.on('unhandledRejection', async (reason, promise) => {
 async function main() {
   try {
     const program = await initializeProgram()
-    
+
     // 解析命令行参数
     program.parse(process.argv)
-    
+
     // 如果没有提供任何参数，显示帮助信息
     if (!process.argv.slice(2).length) {
       program.outputHelp()

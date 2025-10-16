@@ -285,7 +285,9 @@ async function setSystemEnvVars(config, configName, tip = true) {
       await clearAllClaudeEnvVars()
       success = await setWindowsEnvVars(envVarsToSet)
     } else {
-      // Unix/Mac: setUnixEnvVars 内部会自动删除旧的 CCAPI 区域，不需要额外清理
+      // Unix/Mac: setUnixEnvVars 内部会删除并重写整个 CCAPI 区域
+      // 这样可以确保旧配置中存在但新配置中不存在的变量被正确清除
+      // 例如：从包含 opus 的配置切换到不包含 opus 的配置时，ANTHROPIC_DEFAULT_OPUS_MODEL 会被清除
       success = await setUnixEnvVars(envVarsToSet)
     }
 

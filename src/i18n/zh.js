@@ -24,7 +24,8 @@ module.exports = {
       keyOption: '指定要切换的Key索引（从1开始，仅对数组类型key有效）',
       tokenOption: '指定要切换的Token索引（从1开始，仅对数组类型token有效）',
       modelOption: '指定要切换的模型索引（从1开始，仅对数组类型model有效）',
-      fastOption: '指定要切换的快速模型索引（从1开始，仅对数组类型fast有效）'
+      fastOption: '指定要切换的快速模型索引（从1开始，仅对数组类型fast有效）',
+      opusOption: '指定要切换的Opus模型索引（从1开始，仅对数组类型opus有效）'
     },
     ping: {
       description: '测试Claude API配置中所有URL的网络延迟'
@@ -49,7 +50,8 @@ module.exports = {
       keyOption: '指定要使用的Key索引（从1开始，仅对数组类型key有效）',
       tokenOption: '指定要使用的Token索引（从1开始，仅对数组类型token有效）',
       modelOption: '指定要使用的模型索引（从1开始，仅对数组类型model有效）',
-      fastOption: '指定要使用的快速模型索引（从1开始，仅对数组类型fast有效）'
+      fastOption: '指定要使用的快速模型索引（从1开始，仅对数组类型fast有效）',
+      opusOption: '指定要使用的Opus模型索引（从1开始，仅对数组类型opus有效）'
     },
     clear: {
       description: '完全清除Claude配置：同时清除settings.json和系统环境变量相关API配置'
