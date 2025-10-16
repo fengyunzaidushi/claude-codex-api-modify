@@ -29,31 +29,32 @@ function updateSettingsEnv(settingsData, targetConfig) {
   // 更新URL（必需）
   env[CLAUDE_ENV_KEYS.url] = targetConfig.url
 
-  // 更新Model（可选）
+  // 更新Model（必需）
+  // ANTHROPIC_MODEL - 主模型
   env[CLAUDE_ENV_KEYS.model] = targetConfig.model
 
-  // 同时设置 ANTHROPIC_DEFAULT_SONNET_MODEL
-  if (targetConfig.model) {
-    env[CLAUDE_ENV_KEYS.defaultSonnet] = targetConfig.model
-  } else {
-    delete env[CLAUDE_ENV_KEYS.defaultSonnet]
-  }
+  // ANTHROPIC_DEFAULT_SONNET_MODEL - 默认 Sonnet 模型
+  // 如果没有显式配置，使用 model 参数的值
+  env[CLAUDE_ENV_KEYS.defaultSonnet] = targetConfig.model
 
-  // 轻量模型（可选）
+  // ANTHROPIC_DEFAULT_HAIKU_MODEL - 默认 Haiku 模型（轻量模型）
+  // 如果配置了 fast 参数，使用 fast；否则使用 model 参数的值
   if (targetConfig.fast) {
     env[CLAUDE_ENV_KEYS.fast] = targetConfig.fast // deprecated, but keep for compatibility
-    // 同时设置 ANTHROPIC_DEFAULT_HAIKU_MODEL
     env[CLAUDE_ENV_KEYS.defaultHaiku] = targetConfig.fast
   } else {
-    delete env[CLAUDE_ENV_KEYS.fast]
-    delete env[CLAUDE_ENV_KEYS.defaultHaiku]
+    // 如果没有配置 fast，使用 model 的值（适用于第三方提供商如 GLM）
+    env[CLAUDE_ENV_KEYS.defaultHaiku] = targetConfig.model
+    delete env[CLAUDE_ENV_KEYS.fast] // 删除过时的键
   }
 
-  // Opus模型（可选）
+  // ANTHROPIC_DEFAULT_OPUS_MODEL - 默认 Opus 模型
+  // 如果配置了 opus 参数，使用 opus；否则使用 model 参数的值
   if (targetConfig.opus) {
     env[CLAUDE_ENV_KEYS.opus] = targetConfig.opus
   } else {
-    delete env[CLAUDE_ENV_KEYS.opus]
+    // 如果没有配置 opus，使用 model 的值（适用于第三方提供商如 GLM）
+    env[CLAUDE_ENV_KEYS.opus] = targetConfig.model
   }
 
   // API请求超时时间（可选）
@@ -63,41 +64,44 @@ function updateSettingsEnv(settingsData, targetConfig) {
     delete env[CLAUDE_ENV_KEYS.timeout]
   }
 
+  // 最大输出 tokens（可选）
   if (targetConfig.tokens) {
     env[CLAUDE_ENV_KEYS.tokens] = targetConfig.tokens
   } else {
     delete env[CLAUDE_ENV_KEYS.tokens]
   }
 
+  // 授权方式：API Key 或 Auth Token
+  // 如果同时配置了 key 和 token，两者都保留
   if (targetConfig.key && targetConfig.token) {
     env[CLAUDE_ENV_KEYS.key] = targetConfig.key
     env[CLAUDE_ENV_KEYS.token] = targetConfig.token
   } else {
-    // 更新Key（如果有值）
+    // 只配置了 key，清除 token
     if (targetConfig.key) {
       env[CLAUDE_ENV_KEYS.key] = targetConfig.key
       delete env[CLAUDE_ENV_KEYS.token]
     }
 
-    // 更新Token（如果有值）
+    // 只配置了 token，清除 key
     if (targetConfig.token) {
       env[CLAUDE_ENV_KEYS.token] = targetConfig.token
       delete env[CLAUDE_ENV_KEYS.key]
     }
   }
 
+  // HTTP/HTTPS 代理（可选）
   if (targetConfig.http) {
-    // HTTP代理（可选）
     env[CLAUDE_ENV_KEYS.http] = targetConfig.http
   } else {
     delete env[CLAUDE_ENV_KEYS.http]
   }
   if (targetConfig.https) {
-    // HTTPS代理（可选）
     env[CLAUDE_ENV_KEYS.https] = targetConfig.https
   } else {
     delete env[CLAUDE_ENV_KEYS.https]
   }
+
   return settingsData
 }
 
