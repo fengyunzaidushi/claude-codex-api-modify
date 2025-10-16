@@ -307,6 +307,7 @@ module.exports = {
     URL_LABEL: 'URL: {0}',
     MODEL_LABEL: 'Model: {0}',
     FAST_LABEL: 'Fast: {0}',
+    OPUS_LABEL: 'Opus: {0}',
     KEY_LABEL: 'Key: {0}',
     TOKEN_LABEL: 'Token: {0}',
     HTTP_LABEL: 'HTTP: {0}',

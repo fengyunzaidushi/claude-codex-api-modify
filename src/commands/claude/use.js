@@ -41,12 +41,19 @@ function updateSettingsEnv(settingsData, targetConfig) {
 
   // 轻量模型（可选）
   if (targetConfig.fast) {
-    env[CLAUDE_ENV_KEYS.fast] = targetConfig.fast
+    env[CLAUDE_ENV_KEYS.fast] = targetConfig.fast // deprecated, but keep for compatibility
     // 同时设置 ANTHROPIC_DEFAULT_HAIKU_MODEL
     env[CLAUDE_ENV_KEYS.defaultHaiku] = targetConfig.fast
   } else {
     delete env[CLAUDE_ENV_KEYS.fast]
     delete env[CLAUDE_ENV_KEYS.defaultHaiku]
+  }
+
+  // Opus模型（可选）
+  if (targetConfig.opus) {
+    env[CLAUDE_ENV_KEYS.opus] = targetConfig.opus
+  } else {
+    delete env[CLAUDE_ENV_KEYS.opus]
   }
 
   // API请求超时时间（可选）
@@ -181,12 +188,19 @@ async function useCommand(configName, options = {}) {
 
       const selectedFast = await selectFieldValue(targetConfig.fast, options.fast ? parseInt(options.fast) : 0, '')
 
+      const selectedOpus = await selectFieldValue(
+        targetConfig.opus,
+        options.opus ? parseInt(options.opus) : 0,
+        'claude-opus-4-1-20250805'
+      )
+
       // 更新目标配置为选中的具体值
       targetConfig.url = selectedUrl
       targetConfig.key = selectedKey
       targetConfig.token = selectedToken
       targetConfig.model = selectedModel
       targetConfig.fast = selectedFast
+      targetConfig.opus = selectedOpus
     } catch (error) {
       console.error(chalk.red(await t('common.PARAMETER_ERROR')), error.message)
       return
@@ -240,6 +254,10 @@ async function useCommand(configName, options = {}) {
 
     if (targetConfig.fast) {
       console.log(await t('use.FAST_LABEL', chalk.cyan(targetConfig.fast)))
+    }
+
+    if (targetConfig.opus) {
+      console.log(await t('use.OPUS_LABEL', chalk.cyan(targetConfig.opus)))
     }
 
     if (targetConfig.key) {

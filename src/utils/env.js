@@ -269,6 +269,15 @@ async function setSystemEnvVars(config, configName, tip = true) {
       envVarsToSet[CLAUDE_ENV_KEYS.defaultHaiku] = fastValue
     }
 
+    // 特殊处理：当设置 opus 时，设置 ANTHROPIC_DEFAULT_OPUS_MODEL
+    if (config.opus) {
+      let opusValue = config.opus
+      if (Array.isArray(opusValue)) {
+        opusValue = opusValue[0]
+      }
+      envVarsToSet[CLAUDE_ENV_KEYS.opus] = opusValue
+    }
+
     // 根据平台设置环境变量
     let success = false
     if (platform === 'windows') {

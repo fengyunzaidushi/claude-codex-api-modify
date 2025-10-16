@@ -175,8 +175,7 @@ module.exports = {
     BEST_ROUTE: 'Best route',
     CONFIG_FORMAT_ERROR: 'api configuration file format error',
     CONFIG_NOT_EXIST: 'Configuration "{0}" does not exist',
-    TESTING_CONFIGS:
-      'Testing URL for availability in Claude Code (may take a while, please be patient)...',
+    TESTING_CONFIGS: 'Testing URL for availability in Claude Code (may take a while, please be patient)...',
     TEST_COMPLETE: 'Validity test completed, this result shows whether it can be used in Claude Code!',
     TEST_FAILED: 'Validity test failed:',
     VALID: 'Valid',
@@ -312,6 +311,7 @@ module.exports = {
     URL_LABEL: 'URL: {0}',
     MODEL_LABEL: 'Model: {0}',
     FAST_LABEL: 'Fast: {0}',
+    OPUS_LABEL: 'Opus: {0}',
     KEY_LABEL: 'Key: {0}',
     TOKEN_LABEL: 'Token: {0}',
     HTTP_LABEL: 'HTTP: {0}',

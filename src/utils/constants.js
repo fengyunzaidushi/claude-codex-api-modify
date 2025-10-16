@@ -11,8 +11,9 @@ const CLAUDE_ENV_KEYS = {
   token: 'ANTHROPIC_AUTH_TOKEN',
   model: 'ANTHROPIC_MODEL',
   defaultSonnet: 'ANTHROPIC_DEFAULT_SONNET_MODEL',
-  fast: 'ANTHROPIC_SMALL_FAST_MODEL',
+  fast: 'ANTHROPIC_SMALL_FAST_MODEL', // deprecated, use defaultHaiku
   defaultHaiku: 'ANTHROPIC_DEFAULT_HAIKU_MODEL',
+  opus: 'ANTHROPIC_DEFAULT_OPUS_MODEL',
   timeout: 'API_TIMEOUT_MS',
   tokens: 'CLAUDE_CODE_MAX_OUTPUT_TOKENS',
   http: 'HTTP_PROXY',
