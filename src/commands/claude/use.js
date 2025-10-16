@@ -32,11 +32,21 @@ function updateSettingsEnv(settingsData, targetConfig) {
   // 更新Model（可选）
   env[CLAUDE_ENV_KEYS.model] = targetConfig.model
 
+  // 同时设置 ANTHROPIC_DEFAULT_SONNET_MODEL
+  if (targetConfig.model) {
+    env[CLAUDE_ENV_KEYS.defaultSonnet] = targetConfig.model
+  } else {
+    delete env[CLAUDE_ENV_KEYS.defaultSonnet]
+  }
+
   // 轻量模型（可选）
   if (targetConfig.fast) {
     env[CLAUDE_ENV_KEYS.fast] = targetConfig.fast
+    // 同时设置 ANTHROPIC_DEFAULT_HAIKU_MODEL
+    env[CLAUDE_ENV_KEYS.defaultHaiku] = targetConfig.fast
   } else {
     delete env[CLAUDE_ENV_KEYS.fast]
+    delete env[CLAUDE_ENV_KEYS.defaultHaiku]
   }
 
   // API请求超时时间（可选）
@@ -118,7 +128,10 @@ async function useCommand(configName, options = {}) {
 
     // 验证配置名称是否存在
     if (!validateConfigName(apiConfig, configName)) {
-      console.error(chalk.red(await t('common.CONFIG_ERROR')), `${await t(ERROR_MESSAGES.CONFIG_NAME_NOT_FOUND)}: ${configName}`)
+      console.error(
+        chalk.red(await t('common.CONFIG_ERROR')),
+        `${await t(ERROR_MESSAGES.CONFIG_NAME_NOT_FOUND)}: ${configName}`
+      )
       console.log(chalk.green(await t('common.AVAILABLE_CONFIGS')), Object.keys(apiConfig).join(', '))
       return
     }
@@ -211,7 +224,8 @@ async function useCommand(configName, options = {}) {
     // 显示成功信息
     console.log()
     console.log(
-      chalk.green.bold(await t(SUCCESS_MESSAGES.CONFIG_SWITCHED)) + chalk.yellow.bold(await t(SUCCESS_MESSAGES.RESTART_TERMINAL))
+      chalk.green.bold(await t(SUCCESS_MESSAGES.CONFIG_SWITCHED)) +
+        chalk.yellow.bold(await t(SUCCESS_MESSAGES.RESTART_TERMINAL))
     )
     if (success) {
       console.log(chalk.cyan(await t('use.CONFIG_SYNCED')))
