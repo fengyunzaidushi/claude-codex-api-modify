@@ -57,6 +57,15 @@ function updateSettingsEnv(settingsData, targetConfig) {
     env[CLAUDE_ENV_KEYS.opus] = targetConfig.model
   }
 
+  // CLAUDE_CODE_SUBAGENT_MODEL - 子代理模型
+  // 如果配置了 submodel 参数，使用 submodel；否则使用 model 参数的值
+  if (targetConfig.submodel) {
+    env[CLAUDE_ENV_KEYS.submodel] = targetConfig.submodel
+  } else {
+    // 如果没有配置 submodel，使用 model 的值
+    env[CLAUDE_ENV_KEYS.submodel] = targetConfig.model
+  }
+
   // API请求超时时间（可选）
   if (targetConfig.timeout) {
     env[CLAUDE_ENV_KEYS.timeout] = targetConfig.timeout
