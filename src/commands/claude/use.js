@@ -207,6 +207,12 @@ async function useCommand(configName, options = {}) {
         'claude-opus-4-1-20250805'
       )
 
+      const selectedSubmodel = await selectFieldValue(
+        targetConfig.submodel,
+        options.submodel ? parseInt(options.submodel) : 0,
+        ''
+      )
+
       // 更新目标配置为选中的具体值
       targetConfig.url = selectedUrl
       targetConfig.key = selectedKey
@@ -214,6 +220,7 @@ async function useCommand(configName, options = {}) {
       targetConfig.model = selectedModel
       targetConfig.fast = selectedFast
       targetConfig.opus = selectedOpus
+      targetConfig.submodel = selectedSubmodel
     } catch (error) {
       console.error(chalk.red(await t('common.PARAMETER_ERROR')), error.message)
       return
