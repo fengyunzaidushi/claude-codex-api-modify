@@ -36,3 +36,5 @@ coverage/
 *.temp
 .cunzhi-memory
 .claude
+note/
+docs/

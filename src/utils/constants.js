@@ -14,6 +14,7 @@ const CLAUDE_ENV_KEYS = {
   fast: 'ANTHROPIC_SMALL_FAST_MODEL', // deprecated, use defaultHaiku
   defaultHaiku: 'ANTHROPIC_DEFAULT_HAIKU_MODEL',
   opus: 'ANTHROPIC_DEFAULT_OPUS_MODEL',
+  submodel: 'CLAUDE_CODE_SUBAGENT_MODEL',
   timeout: 'API_TIMEOUT_MS',
   tokens: 'CLAUDE_CODE_MAX_OUTPUT_TOKENS',
   http: 'HTTP_PROXY',
