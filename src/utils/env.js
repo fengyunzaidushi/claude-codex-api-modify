@@ -295,6 +295,19 @@ async function setSystemEnvVars(config, configName, tip = true) {
       envVarsToSet[CLAUDE_ENV_KEYS.opus] = modelValue
     }
 
+    // CLAUDE_CODE_SUBAGENT_MODEL - 子代理模型
+    // 如果配置了 submodel，使用 submodel；否则使用 model 的值
+    if (config.submodel) {
+      let submodelValue = config.submodel
+      if (Array.isArray(submodelValue)) {
+        submodelValue = submodelValue[0]
+      }
+      envVarsToSet[CLAUDE_ENV_KEYS.submodel] = submodelValue
+    } else if (modelValue) {
+      // 如果没有配置 submodel，使用 model 的值
+      envVarsToSet[CLAUDE_ENV_KEYS.submodel] = modelValue
+    }
+
     // 根据平台设置环境变量
     let success = false
     if (platform === 'windows') {
