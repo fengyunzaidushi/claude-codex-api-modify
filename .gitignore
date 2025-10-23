@@ -36,3 +36,4 @@ coverage/
 *.temp
 .cunzhi-memory
 .claude
+.specstory/
